@@ -1,13 +1,17 @@
-name: ML Pipeline & QA Verification
+name: ML Pipeline, Notebook Execution & QA
 
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
-  verify:
+  verify-and-execute:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -21,10 +25,24 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install -r requirements.txt nbconvert ipykernel
 
       - name: Run ML pipeline unit tests
         run: python -m pytest -v
 
-      - name: Run end-to-end experiment summary
-        run: python run_experiments.py
+      - name: Execute notebooks in-place & capture live experiment output
+        run: |
+          mkdir -p results
+          python run_experiments.py | tee results/experiment_output.txt
+          jupyter nbconvert --to notebook --execute --inplace notebooks/*.ipynb
+
+      - name: Commit executed outputs back to main
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "Nguyen Hai Loc"
+          git config user.email "nguyenhailoc11@gmail.com"
+          git add notebooks/*.ipynb results/experiment_output.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "docs(outputs): execute notebooks and record live ML experiment outputs"
+            git push
+          fi
