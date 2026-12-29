@@ -24,7 +24,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run ML pipeline unit tests
-        run: pytest -v
+        run: python -m pytest -v
 
       - name: Run end-to-end experiment summary
         run: python run_experiments.py
