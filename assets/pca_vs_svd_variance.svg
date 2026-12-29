@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="340" viewBox="0 0 800 340">
+  <rect width="800" height="340" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="400" y="28" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Dimensionality Reduction (281 → 50 Components): PCA vs. TruncatedSVD</text>
+  <text x="400" y="48" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#64748b">Explained Variance Retention across 1,460 Ames Housing Records &amp; First-Axis Correlation with SalePrice</text>
+
+  <!-- Left Panel: Cumulative Explained Variance -->
+  <rect x="36" y="68" width="420" height="244" rx="8" fill="#f8fafc" stroke="#e2e8f0" />
+  <text x="246" y="92" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#1e293b">Cumulative Explained Variance (%)</text>
+
+  <!-- Bars for k=1, k=5, k=10, k=50, k=94 -->
+  <g font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#334155">
+    <text x="58" y="128" font-weight="600">1 Comp</text>
+    <rect x="128" y="114" width="51" height="12" rx="3" fill="#2563eb" />
+    <text x="184" y="124" font-size="10" fill="#2563eb" font-weight="600">16.91% (PCA)</text>
+    <rect x="128" y="128" width="4" height="10" rx="2" fill="#94a3b8" />
+    <text x="138" y="137" font-size="10" fill="#64748b">0.37% (SVD)</text>
+
+    <text x="58" y="172" font-weight="600">5 Comps</text>
+    <rect x="128" y="158" width="115" height="12" rx="3" fill="#2563eb" />
+    <text x="248" y="168" font-size="10" fill="#2563eb" font-weight="600">38.44%</text>
+    <rect x="128" y="172" width="105" height="10" rx="2" fill="#94a3b8" />
+    <text x="238" y="181" font-size="10" fill="#64748b">35.12%</text>
+
+    <text x="58" y="216" font-weight="600">50 Comps</text>
+    <rect x="128" y="202" width="248" height="13" rx="3" fill="#2563eb" />
+    <text x="381" y="213" font-size="11" fill="#1d4ed8" font-weight="700">88.98%</text>
+    <rect x="128" y="217" width="246" height="11" rx="2" fill="#64748b" />
+    <text x="381" y="227" font-size="10" fill="#475569" font-weight="600">88.77%</text>
+
+    <text x="58" y="264" font-weight="600">94 Comps</text>
+    <text x="58" y="277" font-size="9" fill="#64748b">(PCA 1/3)</text>
+    <rect x="128" y="256" width="268" height="14" rx="3" fill="#0284c7" />
+    <text x="401" y="267" font-size="11" fill="#0369a1" font-weight="700">96.37%</text>
+  </g>
+
+  <!-- Right Panel: Correlation with SalePrice -->
+  <rect x="478" y="68" width="286" height="244" rx="8" fill="#f8fafc" stroke="#e2e8f0" />
+  <text x="621" y="92" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#1e293b">1st Axis Correlation with SalePrice</text>
+
+  <rect x="526" y="126" width="72" height="136" rx="6" fill="#2563eb" />
+  <text x="562" y="118" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1d4ed8">r = 0.86</text>
+  <text x="562" y="280" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#1e293b">PCA (PC1)</text>
+  <text x="562" y="295" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#64748b">Mean-centered</text>
+
+  <rect x="646" y="254" width="72" height="8" rx="3" fill="#94a3b8" />
+  <text x="682" y="246" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#475569">r = 0.05</text>
+  <text x="682" y="280" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#1e293b">SVD (SVD1)</text>
+  <text x="682" y="295" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#64748b">Uncentered offset</text>
+</svg>

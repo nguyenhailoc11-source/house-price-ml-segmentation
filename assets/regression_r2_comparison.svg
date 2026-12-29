@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="350" viewBox="0 0 800 350">
+  <rect width="800" height="350" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="400" y="28" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">House Price Regression Benchmark — Raw (281 Features) vs. PCA (50 Components)</text>
+  <text x="400" y="48" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#64748b">7:3 Train/Test Evaluation — Demonstrating how PCA &amp; L2 Ridge Regularization cure One-Hot Multicollinearity</text>
+
+  <rect x="44" y="68" width="712" height="248" rx="8" fill="#f8fafc" stroke="#e2e8f0" />
+
+  <!-- Legend -->
+  <rect x="510" y="80" width="14" height="14" rx="3" fill="#2563eb" />
+  <text x="530" y="91" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#1e293b">Raw Encoded (281d)</text>
+  <rect x="650" y="80" width="14" height="14" rx="3" fill="#10b981" />
+  <text x="670" y="91" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#1e293b">PCA Reduced (50d)</text>
+
+  <g font-family="Segoe UI, Inter, Arial, sans-serif">
+    <!-- Row 1: Ridge Regression -->
+    <text x="64" y="130" font-size="13" font-weight="700" fill="#0f172a">Ridge Regression (λ = 10)</text>
+    <text x="64" y="145" font-size="10" fill="#16a34a" font-weight="600">★ Best Model (RMSE = $29,239)</text>
+    <rect x="260" y="114" width="412" height="15" rx="3" fill="#2563eb" />
+    <text x="678" y="126" font-size="12" font-weight="700" fill="#1d4ed8">R² = 0.8775</text>
+    <rect x="260" y="132" width="398" height="15" rx="3" fill="#10b981" />
+    <text x="664" y="144" font-size="11" font-weight="600" fill="#047857">R² = 0.8467</text>
+
+    <!-- Row 2: MLP Regressor -->
+    <text x="64" y="184" font-size="13" font-weight="700" fill="#0f172a">MLP Regressor (Tuned)</text>
+    <text x="64" y="199" font-size="10" fill="#64748b">α = 0.1 + Early Stopping</text>
+    <rect x="260" y="168" width="398" height="15" rx="3" fill="#2563eb" />
+    <text x="664" y="180" font-size="11" font-weight="600" fill="#1d4ed8">R² = 0.8470</text>
+    <rect x="260" y="186" width="380" height="15" rx="3" fill="#10b981" />
+    <text x="646" y="198" font-size="11" font-weight="600" fill="#047857">R² = 0.8088 (untuned)</text>
+
+    <!-- Row 3: KNN Regression -->
+    <text x="64" y="238" font-size="13" font-weight="700" fill="#0f172a">KNN Regression (K = 5)</text>
+    <text x="64" y="253" font-size="10" fill="#64748b">Euclidean distance</text>
+    <rect x="260" y="222" width="376" height="15" rx="3" fill="#2563eb" />
+    <text x="642" y="234" font-size="11" font-weight="600" fill="#1d4ed8">R² = 0.8001</text>
+    <rect x="260" y="240" width="378" height="15" rx="3" fill="#10b981" />
+    <text x="644" y="252" font-size="11" font-weight="600" fill="#047857">R² = 0.8042</text>
+
+    <!-- Row 4: OLS Linear Regression -->
+    <text x="64" y="288" font-size="13" font-weight="700" fill="#0f172a">OLS Linear Regression</text>
+    <text x="64" y="303" font-size="10" fill="#dc2626">Overfits raw 281d; fixed by PCA</text>
+    <rect x="218" y="274" width="42" height="15" rx="3" fill="#ef4444" />
+    <text x="266" y="286" font-size="11" font-weight="700" fill="#dc2626">R² = -0.1587 (Severe Overfitting: Train R² = 0.9418)</text>
+    <rect x="260" y="292" width="398" height="15" rx="3" fill="#10b981" />
+    <text x="664" y="304" font-size="11" font-weight="700" fill="#047857">R² = 0.8466</text>
+  </g>
+</svg>
