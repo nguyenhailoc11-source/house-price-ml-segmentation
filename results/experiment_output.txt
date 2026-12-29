@@ -1,0 +1,78 @@
+====================================================================================
+STAGE 1: DATA PREPROCESSING & DIMENSIONALITY REDUCTION
+====================================================================================
+  n_samples             : 1460
+  n_raw_features        : 79
+  initial_missing       : 7829
+  final_missing         : 0
+  n_numeric_scaled      : 34
+  n_encoded_features    : 281
+  PCA (50d) Variance    : 88.98%
+  SVD (50d) Variance    : 88.77%
+
+====================================================================================
+STAGE 2: REGRESSION MODELS (RAW 281D vs. PCA 50D)
+====================================================================================
+            Model    Dataset Split  Train_R2  Test_R2     Gap  Test_RMSE  Test_MAE
+        KNN (K=5) Raw (281d)   4:1    0.8299   0.8045  0.0254   38719.88  22589.37
+Linear Regression Raw (281d)   4:1    0.9409  -0.0881  1.0290   91357.37  26152.18
+Ridge (lambda=10) Raw (281d)   4:1    0.8968   0.8764  0.0204   30787.42  19045.25
+MLP (Regularized) Raw (281d)   4:1    0.8163   0.8216 -0.0053   36992.26  21787.69
+        KNN (K=5) Raw (281d)   7:3    0.8234   0.8001  0.0232   37345.91  21878.03
+Linear Regression Raw (281d)   7:3    0.9418  -0.1587  1.1004   89918.73  26279.31
+Ridge (lambda=10) Raw (281d)   7:3    0.8951   0.8775  0.0176   29238.77  18957.74
+MLP (Regularized) Raw (281d)   7:3    0.7984   0.8148 -0.0164   35945.67  21780.56
+        KNN (K=5) Raw (281d)   6:4    0.8312   0.7778  0.0533   40127.58  22566.11
+Linear Regression Raw (281d)   6:4    0.9380   0.8162  0.1217   36494.51  20333.84
+Ridge (lambda=10) Raw (281d)   6:4    0.8975   0.8520  0.0455   32750.25  19694.45
+MLP (Regularized) Raw (281d)   6:4    0.8335   0.8041  0.0294   37678.98  22105.09
+        KNN (K=5)  PCA (50d)   4:1    0.8295   0.8103  0.0192   38149.40  22530.56
+Linear Regression  PCA (50d)   4:1    0.8266   0.8423 -0.0157   34784.41  21061.03
+Ridge (lambda=10)  PCA (50d)   4:1    0.8265   0.8421 -0.0156   34801.75  20988.13
+MLP (Regularized)  PCA (50d)   4:1    0.7780   0.8081 -0.0301   38364.63  28630.44
+        KNN (K=5)  PCA (50d)   7:3    0.8248   0.8042  0.0206   36966.56  21958.79
+Linear Regression  PCA (50d)   7:3    0.8184   0.8466 -0.0282   32717.55  20896.34
+Ridge (lambda=10)  PCA (50d)   7:3    0.8184   0.8467 -0.0283   32704.14  20798.35
+MLP (Regularized)  PCA (50d)   7:3    0.8742   0.8493  0.0249   32424.22  21240.78
+        KNN (K=5)  PCA (50d)   6:4    0.8310   0.7777  0.0533   40138.35  22432.90
+Linear Regression  PCA (50d)   6:4    0.8221   0.8108  0.0114   37031.50  22042.74
+Ridge (lambda=10)  PCA (50d)   6:4    0.8221   0.8109  0.0111   37016.03  21918.62
+MLP (Regularized)  PCA (50d)   6:4    0.8792   0.7744  0.1048   40434.78  23309.93
+
+====================================================================================
+STAGE 3: UNSUPERVISED MARKET CLUSTERING (TOP-10 PCA SUBSPACE)
+====================================================================================
+          Algorithm  Clusters  Noise_Pct  Silhouette  Davies_Bouldin  Calinski_Harabasz  ANOVA_F  Kruskal_H  Eta_Squared
+      K-Means (k=4)         4       0.00      0.2335          1.5791             297.19   384.13     936.96       0.4418
+          GMM (k=9)         9       0.00      0.1444          1.8066             171.11   150.69     860.63       0.4538
+DBSCAN (eps=4.3766)         2       1.85      0.2920          1.1867             152.35    91.85     133.95       0.0603
+
+====================================================================================
+STAGE 4: 4-TIER MARKET SEGMENTATION & CLASSIFICATION
+====================================================================================
+  Tier 0 — Low (< $130k)               : 365 homes
+  Tier 1 — Lower-Mid ($130k - $163.5k) : 367 homes
+  Tier 2 — Upper-Mid ($163.5k - $214k) : 361 homes
+  Tier 3 — High (>= $214k)             : 367 homes
+
+  PCA 1/3 (94d) Explained Variance Retained: 96.37%
+
+      Dataset Split                           Model  Train_Acc  Test_Acc  Train_Macro_F1  Test_Macro_F1  Test_Macro_Prec  Test_Macro_Rec
+   Raw (281d)   8:2 Multinomial Logistic Regression     0.9110    0.7774          0.9110         0.7780           0.7796          0.7776
+PCA 1/3 (94d)   8:2 Multinomial Logistic Regression     0.8622    0.7637          0.8624         0.7660           0.7712          0.7640
+PCA 1/3 (94d)   7:3 Multinomial Logistic Regression     0.8630    0.7648          0.8631         0.7654           0.7674          0.7648
+   Raw (281d)   7:3 Multinomial Logistic Regression     0.9110    0.7626          0.9108         0.7633           0.7652          0.7625
+PCA 1/3 (94d)   6:4 Multinomial Logistic Regression     0.8699    0.7449          0.8703         0.7467           0.7507          0.7447
+PCA 1/3 (94d)   7:3                       KNN (K=7)     0.7808    0.7352          0.7806         0.7350           0.7394          0.7349
+   Raw (281d)   6:4 Multinomial Logistic Regression     0.9258    0.7329          0.9256         0.7349           0.7394          0.7328
+   Raw (281d)   7:3                       KNN (K=7)     0.7701    0.7329          0.7702         0.7330           0.7374          0.7326
+   Raw (281d)   8:2                       KNN (K=7)     0.7705    0.7158          0.7706         0.7160           0.7245          0.7159
+PCA 1/3 (94d)   8:2                       KNN (K=7)     0.7774    0.7158          0.7773         0.7156           0.7240          0.7160
+   Raw (281d)   6:4                       KNN (K=7)     0.7717    0.7140          0.7723         0.7140           0.7202          0.7142
+PCA 1/3 (94d)   6:4                       KNN (K=7)     0.7763    0.7140          0.7761         0.7134           0.7194          0.7142
+PCA 1/3 (94d)   8:2            Gaussian Naive Bayes     0.7295    0.6747          0.7303         0.6801           0.6948          0.6753
+PCA 1/3 (94d)   7:3            Gaussian Naive Bayes     0.7368    0.6644          0.7368         0.6657           0.6682          0.6643
+PCA 1/3 (94d)   6:4            Gaussian Naive Bayes     0.7295    0.6524          0.7280         0.6548           0.6650          0.6527
+   Raw (281d)   8:2            Gaussian Naive Bayes     0.5128    0.4897          0.4681         0.4426           0.5549          0.4884
+   Raw (281d)   6:4            Gaussian Naive Bayes     0.5411    0.4777          0.5083         0.4403           0.5475          0.4758
+   Raw (281d)   7:3            Gaussian Naive Bayes     0.5147    0.4703          0.4762         0.4204           0.5232          0.4684
